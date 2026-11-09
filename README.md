@@ -1,42 +1,107 @@
-## 7. Problem Statement v1 + tiêu chí đánh giá (CP6)
+## 4. Tôi đã tham gia phần nào (CP3 → CP7)
 
-| Trường | Nội dung |
-|---|---|
-| **Actor** | Chủ cửa hàng thời trang bán lẻ hoặc kinh doanh quần áo online quy mô nhỏ và vừa, quản lý từ 30–50 mã sản phẩm trở lên với nhiều màu sắc và kích cỡ. Tập trung vào các mặt hàng cơ bản có lịch sử bán tương đối ổn định. |
-| **Quy trình** | Mỗi tuần, chủ shop kiểm tra tồn kho theo từng SKU (mẫu, màu, size), tổng hợp số bán trong 7 ngày, đối chiếu tốc độ tiêu thụ, xác định số lượng cần nhập và gửi đơn cho nhà cung cấp. Quy trình hiện tại gồm 5 bước thủ công, mất khoảng 55 phút. Quy trình tương lai: Rule tổng hợp dữ liệu → AI đề xuất nhập hàng → chủ shop kiểm tra, phê duyệt → Rule tạo phiếu đặt hàng → chủ shop gửi đơn. |
-| **Bottleneck** | Bước 3 — đối chiếu tồn kho với tốc độ bán và tính số lượng cần nhập theo từng SKU, mất **25/55 phút (khoảng 45%)**. Chủ shop phải xử lý nhiều biến thể màu sắc, kích cỡ bằng phương pháp thủ công và kinh nghiệm nên dễ tính toán sai. |
-| **Impact** | Việc kiểm tra thủ công gây mất thời gian, dễ dẫn đến nhập thiếu hàng bán chạy hoặc nhập thừa hàng bán chậm, làm mất doanh thu và đọng vốn. Một trường hợp được phỏng vấn ghi nhận nhập 100 áo polo nhưng còn tồn 40 chiếc thuộc các màu và size khó bán, phải giảm giá 50% để thu hồi vốn. Đây là trường hợp cụ thể, chưa đại diện cho mọi cửa hàng. |
-| **Success Metric (baseline → target, cách đo)** | **1. Thời gian:** 55 phút/tuần → mục tiêu dưới 20 phút/tuần; quy trình mới kỳ vọng khoảng 16 phút. Đo bằng cách bấm giờ trong 4 tuần thử nghiệm. **2. Tồn kho:** Mục tiêu tỷ lệ hàng khó bán dưới 15% sau 30 ngày, đo bằng kiểm kê và đối chiếu số lượng tồn theo cùng nhóm sản phẩm. Baseline chung cần đo thêm vì số liệu 40/100 áo chỉ thuộc một trường hợp. **3. Thiếu hàng:** Theo dõi số SKU hết hàng khi vẫn có nhu cầu. **4. An toàn:** 100% đơn nhập phải được chủ shop phê duyệt trước khi gửi. |
-| **Boundary** | AI chỉ phân tích dữ liệu và đưa ra bản đề xuất nhập hàng, không được tự gửi đơn qua Zalo, thanh toán hoặc chỉnh sửa dữ liệu tồn kho thực tế. Chủ shop có quyền kiểm tra, sửa hoặc từ chối đề xuất. Không dùng AI dự báo hàng hot trend thiếu dữ liệu. Khi AI gặp lỗi hoặc dự báo bất thường, hệ thống cảnh báo và chuyển về Rule-based (Min/Max) hoặc thao tác thủ công. |
-| **AI intervention point** | AI tham gia ở **Bước 2 của quy trình tương lai**, sau khi Rule/Script đã tổng hợp tồn kho, doanh số và tốc độ bán. AI đánh giá nguy cơ thiếu hàng, tồn kho lâu và đề xuất số lượng nhập. Dữ liệu từ Flash Sale hoặc khuyến mãi bất thường cần được nhận diện, xử lý riêng để tránh dự báo nhu cầu quá cao. Các đề xuất phải có lý do để chủ shop đối chiếu. |
-| **Mức chọn** | **Workflow (Rule + AI + Human-in-the-loop).** Rule/Script tổng hợp dữ liệu, tính tốc độ bán và tạo phiếu đặt hàng; AI hỗ trợ dự báo nhu cầu; chủ shop kiểm tra và phê duyệt. Không chọn Agent vì quy trình có các bước cố định và liên quan đến quyết định tài chính. Chỉ duy trì AI nếu kiểm thử chứng minh hiệu quả tốt hơn Rule-based. |
-| **Rủi ro & người kiểm tra** | **Rủi ro:** Dữ liệu tồn kho sai, thiếu lịch sử bán, doanh số tăng bất thường do khuyến mãi, AI đề xuất nhập dư hoặc bỏ sót hàng sắp hết. **Người kiểm tra:** Nhân viên kho kiểm tra dữ liệu; chủ shop đối chiếu đề xuất với ngân sách và quyết định số lượng nhập. Nếu AI không đáng tin cậy, chuyển về Rule-based hoặc quyết định thủ công. |
+| Hoạt động | Tôi đã làm gì? | Kết quả / ảnh hưởng tới bài nhóm |
+|---|---|---|
+| **Pitch Problem Card** | Tôi trình bày 3 vấn đề: đọc và tổng hợp đánh giá sản phẩm khi mua hàng, tìm cơ hội thực tập phù hợp với kỹ năng và theo dõi deadline từ nhiều nguồn khác nhau. Tôi giải thích actor, quy trình và bottleneck của từng vấn đề. | Nhóm có thêm các candidate thuộc lĩnh vực mua sắm, tìm việc và quản lý thời gian. Những vấn đề này được đưa vào phần hội tụ và phân nhóm ở CP3. |
+| **Phản biện bài của bạn khác** | Tôi đặt các câu hỏi: "Nếu ngân hàng đã có giao diện đơn giản và xác nhận giao dịch, vấn đề nào vẫn chưa được giải quyết?"; "Tại sao không xác nhận trực tiếp với bác sĩ hoặc dược sĩ thay vì cố gắng diễn giải đơn thuốc?"; "Làm thế nào để phân biệt kiến thức thực sự còn yếu với lỗi sai do bất cẩn?" | Những câu hỏi này giúp làm rõ vấn đề cốt lõi, xem xét giải pháp đã tồn tại và nhận diện rủi ro trước khi đề xuất sử dụng AI. |
+| **Nhận phản biện** | Với vấn đề phân tích đánh giá sản phẩm, tôi nhận câu hỏi về cách phân biệt đánh giá thật với bot/spam. Với vấn đề quản lý deadline, tôi nhận câu hỏi liệu có thể gộp với candidate tổng hợp nhiệm vụ và deadline của thành viên khác không. | Những phản biện làm rõ hai điểm cần xử lý: tính đáng tin cậy của đánh giá sản phẩm và sự trùng lặp giữa các candidate. **Phần tôi thực sự đã sửa sau phản biện:** [Bổ sung hành động đã thực hiện; nếu chưa sửa, ghi "chưa chỉnh sửa trực tiếp"]. |
+| **Gom cluster / cây OST** | Tôi xem xét các candidate mình trình bày trong bảng cluster: phân tích đánh giá sản phẩm và tìm thực tập thuộc nhóm C — Phân tích thông tin để đưa ra quyết định; quản lý deadline thuộc nhóm B — Quản lý nhiệm vụ và thời gian. [Bổ sung vai trò cụ thể nếu bạn trực tiếp tham gia gom nhóm hoặc vẽ OST.] | Nhóm xác định được các pattern chung. Cây OST của candidate được chọn tập trung vào ba khó khăn: đối chiếu tồn kho, nhận biết hàng bán chạy và quyết định số lượng nhập. |
+| **Chọn candidate problem** | Tôi xem xét bảng shortlist của nhóm với ba candidate: quản lý tồn kho, tổng hợp deadline và phân loại phản ánh khách hàng. [Bổ sung ý kiến hoặc điểm số do chính bạn đề xuất nếu có.] | Nhóm chọn candidate #1 — Quản lý tồn kho và hỗ trợ quyết định nhập hàng, đạt 32 điểm; hai candidate còn lại cùng đạt 28 điểm. |
+| **Kiểm chứng / research** | Tôi sử dụng ChatGPT để tìm hiểu và tổng hợp các giải pháp đã có: Square for Retail, Zoho Inventory và Inventory Planner; đồng thời làm rõ vai trò của từng phần mềm trong quản lý tồn kho, cảnh báo thiếu hàng và dự báo nhu cầu. Tôi tham khảo kết quả phỏng vấn và poll được ghi trong báo cáo nhóm. [Bổ sung phần bạn trực tiếp phỏng vấn hoặc kiểm chứng nguồn, nếu có.] | Kết quả research gợi ý rằng cập nhật tồn kho và cảnh báo có thể dùng Rule/Script; AI chỉ cần xem xét cho phần dự báo nhu cầu khi có đủ dữ liệu. |
+| **Quy trình nhóm** | Tôi đối chiếu quy trình hiện tại và tương lai khi xây dựng phần Problem Statement: quy trình hiện tại 5 bước, khoảng 55 phút/tuần; quy trình tương lai dự kiến 5 bước, khoảng 16 phút/tuần. Tôi tìm hiểu vai trò của bước chủ cửa hàng duyệt bản nháp [DRAFT]. | Làm rõ bottleneck ở bước đối chiếu tồn kho với tốc độ bán (25 phút), điểm can thiệp của AI và ranh giới trách nhiệm của con người. [Chỉ ghi thêm "tôi vẽ sơ đồ" nếu bạn thực sự thực hiện.] |
+| **Problem Statement** | Tôi sử dụng ChatGPT và bài mẫu VinUni để hỗ trợ xây dựng lại Problem Statement v1 từ Problem Statement v0, kết quả kiểm chứng, quy trình trước/sau và các phản biện đã ghi nhận. Tôi tập trung vào Success Metric, Boundary, AI intervention point và tiêu chí đánh giá. | Bản đề xuất v1 bổ sung cách xử lý dữ liệu khuyến mãi bất thường, làm rõ trách nhiệm phê duyệt của chủ cửa hàng và phân biệt các bước Rule, AI, con người. [Xác nhận với nhóm trước khi ghi rằng bản này đã được thông qua.] |
+| **Mức can thiệp AI** | Tôi tìm hiểu sự khác nhau giữa Rule, Workflow và Agent; đồng thời làm rõ ý nghĩa của [DRAFT] và Human-in-the-loop. Tôi xem xét phương án Workflow kết hợp Rule/Script, AI dự báo và chủ cửa hàng phê duyệt. | Phương án đề xuất giúp AI hỗ trợ phân tích mà không tự đặt hàng hoặc thanh toán. Nhóm vẫn cần thống nhất chính thức mức can thiệp trong Mục 6. |
+| **Quyết định** | Tôi xem xét các rủi ro liên quan đến giá trị sử dụng, khả năng sử dụng, dữ liệu và chi phí triển khai. **Lựa chọn cá nhân:** [Go / Not Yet / No-Go]. **Lý do:** [Điền theo đánh giá của bạn]. | Báo cáo nhóm được cung cấp chưa có quyết định cuối ở Mục 8. Cần bổ sung kết luận, điều kiện thử nghiệm và ngưỡng dừng sau khi nhóm thống nhất. |
+## 5. Dùng AI
 
-### Thay đổi so với v0 và lý do
+| Checkpoint | Tôi dùng AI để làm gì? | AI hữu ích ở đâu? | AI sai hoặc hời hợt ở đâu? | Tôi sửa gì bằng nhận định của mình? |
+|---|---|---|---|---|
+| **CP1 Scan** | Tôi sử dụng ChatGPT để gợi ý thêm những khó khăn thường gặp khi mua hàng trực tuyến, bao gồm so sánh giá, thông số kỹ thuật và đánh giá sản phẩm. | Giúp tôi mở rộng các tình huống thực tế và chuyển vấn đề thành Job Story có actor, bối cảnh và dấu hiệu quan sát. | Một số ý tưởng trùng nhau về đối tượng hoặc bối cảnh. Số thứ tự của vấn đề được AI gợi ý cũng có lúc không thống nhất với bảng CP1 sau khi tôi thay đổi danh sách. | Tôi lựa chọn vấn đề phù hợp với trải nghiệm của mình và loại bỏ ý tưởng không muốn tiếp tục. Cần kiểm tra lại số thứ tự và bằng chứng thực tế trong bản cuối. |
+| **CP2 Problem Card** | Tôi nhờ AI hỗ trợ xây dựng Problem Card, xác định quy trình hiện tại, bottleneck, impact, success metric và phương án không dùng AI. | Giúp tôi hiểu rõ các khái niệm Bottleneck, Success Metric và cách trình bày vấn đề theo mẫu báo cáo. | AI từng phân bổ thời gian cho từng bước khi chưa có số liệu đo thực tế. Một sơ đồ còn có tổng thời gian 28 phút, không khớp baseline 25 phút. | Tôi nhận diện được sự khác nhau giữa số liệu thực tế và số liệu AI ước lượng. [Xác nhận đã sửa sơ đồ và đo lại thời gian, hoặc ghi rõ phần vẫn cần đo.] |
+| **CP4 Research** | Tôi sử dụng ChatGPT để tìm hiểu các giải pháp Square for Retail, Zoho Inventory và Inventory Planner, đồng thời so sánh các chức năng quản lý tồn kho, cảnh báo và dự báo nhu cầu. | Giúp tôi tổng hợp nhanh các giải pháp đã có và phân biệt tính năng có thể thực hiện bằng Rule với những phần có thể cân nhắc AI. | AI có thể mô tả chức năng công cụ ở mức khái quát mà chưa chứng minh hiệu quả trong cửa hàng cụ thể. AI cũng từng đưa ra câu nói phỏng vấn minh họa, không thể coi là trích dẫn nguyên văn thật. | Tôi yêu cầu giải thích nguồn link và phân biệt nghiên cứu tài liệu với bằng chứng phỏng vấn. [Bổ sung kết quả bạn đã tự kiểm tra các nguồn chính thức.] |
+| **CP5 Quy trình** | Tôi sử dụng ChatGPT để đối chiếu thông tin từ quy trình hiện tại và quy trình tương lai khi chuẩn bị Problem Statement. | Giúp tôi làm rõ bottleneck 25/55 phút, quy trình dự kiến 16 phút, bước nào là Rule, bước nào có AI và bước nào con người phải kiểm tra. | AI có thể trình bày thời gian kỳ vọng như thể đã đạt được, trong khi nhóm chưa thử nghiệm hệ thống thực tế. | Tôi phân biệt baseline với target trong bản nháp: 55 phút là mốc hiện tại của báo cáo, còn 16 phút là kỳ vọng cần kiểm chứng. [Xác nhận phần bạn đã trực tiếp chỉnh sửa.] |
+| **CP5–6 Problem Statement** | Tôi cung cấp bài mẫu VinUni và báo cáo nhóm cho ChatGPT để hỗ trợ viết lại Mục 7 — Problem Statement v1 và tiêu chí đánh giá. | Giúp tôi liên kết Actor, Bottleneck, Impact, Success Metric, Boundary và AI intervention point; đồng thời làm rõ thay đổi từ v0 sang v1. | Một số đề xuất của AI chưa được nhóm xác nhận là quyết định cuối cùng. Việc đặt mục tiêu 80% hoặc chọn Workflow cũng không tự động có nghĩa nhóm đã kiểm chứng được hiệu quả. | Tôi yêu cầu bản v1 bám sát số liệu trong báo cáo nhóm, giữ mục tiêu thời gian dưới 20 phút và mục tiêu tồn đọng dưới 15%. [Xác nhận những chỉnh sửa cuối cùng do bạn hoặc nhóm thực hiện.] |
+| **CP6 Mức can thiệp / quyết định** | Tôi nhờ ChatGPT giải thích trạng thái [DRAFT], nguyên tắc Human-in-the-loop và vai trò của AI trong quy trình nhập hàng. | Giúp tôi hiểu rằng AI chỉ đưa ra đề xuất, còn chủ cửa hàng kiểm tra và quyết định có đặt hàng hay không. | AI có thể đề xuất Workflow trước khi nhóm hoàn thành việc so sánh bốn mức No AI, Rule, Workflow và Agent hoặc đánh giá đầy đủ rủi ro. | Tôi xem Workflow là phương án cần được nhóm đánh giá, không mặc định dùng AI cho mọi bước. [Bổ sung kết luận thực sự của nhóm và lý do lựa chọn.] |
+## 6. Reflection (CP7)
 
-| Trường | v0 | v1 | Vì sao đổi |
-|---|---|---|---|
-| **Actor / Phạm vi** | Chủ cửa hàng thời trang nhỏ và vừa có nhiều mã sản phẩm. | Tập trung vào các mặt hàng cơ bản có lịch sử bán ổn định, không dự báo hàng hot trend thiếu dữ liệu. | Nhu cầu hàng thời trang biến động nhanh, sản phẩm mới có thể không đủ dữ liệu lịch sử để dự báo chính xác. |
-| **Quy trình / AI intervention** | Chủ shop đối chiếu tồn kho, tính số lượng nhập bằng phương pháp thủ công. | Rule tổng hợp dữ liệu → AI đề xuất → chủ shop phê duyệt → Rule tạo phiếu đặt hàng → chủ shop gửi đơn. | Research cho thấy phần quản lý tồn kho có thể dùng Rule; AI chỉ nên hỗ trợ dự báo khi cần. |
-| **Success Metric** | Thời gian dưới 20 phút/tuần; tỷ lệ hàng khó bán dưới 15% sau 30 ngày. | Giữ mục tiêu cũ, bổ sung kỳ vọng 16 phút/tuần, theo dõi thiếu hàng và yêu cầu 100% đơn được phê duyệt. | Cần đánh giá cả tốc độ, chất lượng và an toàn thay vì chỉ đo thời gian xử lý. |
-| **Dữ liệu đầu vào** | Chủ yếu dựa vào tồn kho và lịch sử bán trong 7 ngày. | Bổ sung nhận diện và xử lý riêng dữ liệu Flash Sale, khuyến mãi hoặc quảng cáo bất thường. | Doanh số tăng đột biến có thể khiến AI dự báo quá cao, gây nhập thừa hàng. |
-| **Rủi ro & kiểm soát** | Nhận diện rủi ro nhập thiếu, nhập thừa và tính toán theo cảm tính. | Bổ sung rủi ro dữ liệu thiếu/sai, khuyến mãi bất thường; phân rõ trách nhiệm kiểm tra của nhân viên kho và chủ shop. | Cần xác định người chịu trách nhiệm và cách xử lý khi dự báo không chính xác. |
+### 6.1. Tôi học được gì khi nghe top 3 problems của các bạn khác?
 
-### Tiêu chí đánh giá đầu ra của AI
+**Sự kiện có thể nhắc đến:** Nhóm có nhiều candidate thuộc những lĩnh vực khác nhau như quản lý tồn kho, học tập, quản lý deadline và xử lý phản ánh khách hàng. Nhóm cuối cùng chọn vấn đề quản lý tồn kho.
 
-| # | Tiêu chí | Đạt khi | Không đạt khi |
-|---:|---|---|---|
-| 1 | **Tính chính xác của dữ liệu** | Mã SKU, màu sắc, kích cỡ, số lượng tồn, số bán và tốc độ bán khớp dữ liệu nguồn đã xác minh. | Nhầm sản phẩm, màu/size, tính sai hoặc tạo số liệu không có trong nguồn. |
-| 2 | **Chất lượng đề xuất nhập hàng** | Đề xuất dựa trên tồn kho, tốc độ bán và thời gian giao hàng; nhận diện được hàng sắp hết hoặc tồn lâu. Kết quả thử nghiệm được so sánh với Rule-based và nhu cầu thực tế. | Thường xuyên đề xuất nhập dư hàng bán chậm, bỏ sót hàng sắp hết hoặc cho kết quả kém Rule-based mà không có lý do. |
-| 3 | **Xử lý dữ liệu bất thường** | Phát hiện hoặc sử dụng được nhãn khuyến mãi, cảnh báo khi doanh số biến động mạnh hoặc thiếu lịch sử bán. | Coi doanh số Flash Sale là nhu cầu thường xuyên hoặc dự báo chắc chắn dù dữ liệu không đủ. |
-| 4 | **Khả năng giải thích và kiểm tra** | Đề xuất thể hiện SKU, số lượng tồn, tốc độ bán, số lượng nhập và lý do; chủ shop có thể chỉnh sửa hoặc từ chối. | Đưa ra số lượng nhập thiếu căn cứ, không giải thích được hoặc không cho phép điều chỉnh. |
+**Tôi tự viết:**
 
-**Cách đánh giá khi thử nghiệm:**
+- Điều tôi học được từ cách các bạn trình bày và phản biện là: [Điền suy nghĩ cá nhân].
+- Một vấn đề khiến tôi chú ý và lý do: [Điền].
+- Tôi sẽ áp dụng điều này khi xác định vấn đề trong tương lai bằng cách: [Điền].
 
-Nhóm sử dụng dữ liệu tồn kho và bán hàng có thể đối chiếu, gồm các trường hợp hàng bán ổn định, hàng tồn lâu, hàng sắp hết, sản phẩm mới và ngày khuyến mãi bất thường.
+### 6.2. Nhóm có lúc nào bị "solution-first" không? Lúc đó nhóm nhận ra và xử lý thế nào?
 
-Mỗi lần chạy, nhóm so sánh đề xuất AI với phương án Rule-based, nhận xét của chủ shop và kết quả bán thực tế. Đồng thời ghi nhận thời gian xử lý, số đề xuất phải chỉnh sửa, tình trạng thiếu hàng và tỷ lệ tồn khó bán.
+**Sự kiện có thể nhắc đến:** Khi thảo luận về dự báo nhập hàng, nhóm được hỏi tại sao cần Machine Learning nếu POS, Excel và quy tắc Min/Max đã giải quyết được nhiều công việc.
 
-Nếu AI không cải thiện kết quả so với Rule-based hoặc không đáp ứng tiêu chí an toàn, nhóm sẽ ưu tiên sử dụng Rule-based.
+**Tôi tự viết:**
 
-**Kết luận:** Nhóm lựa chọn Workflow để kiểm chứng khả năng hỗ trợ quyết định nhập hàng. AI chỉ đóng vai trò phân tích và đề xuất, còn chủ shop quyết định cuối cùng. Mục tiêu là giảm thời gian xử lý, hạn chế nhập thiếu hoặc thừa hàng và bảo đảm an toàn tài chính.
+- Theo tôi, nhóm [có/không] từng nghĩ đến giải pháp trước khi hiểu đầy đủ vấn đề.
+- Dấu hiệu khiến tôi nhận ra điều đó là: [Một tình huống cụ thể].
+- Sau phản biện, nhóm đã thay đổi cách tiếp cận như thế nào và tôi rút ra điều gì: [Điền].
+
+### 6.3. Tôi có đổi ý sau khi bị phản biện không? Kể một lần cụ thể.
+
+**Sự kiện có thể nhắc đến:** Khi tôi trình bày vấn đề tổng hợp đánh giá sản phẩm, Nguyễn Tài Minh Huy đặt câu hỏi về việc xác định đánh giá thật và bot/spam.
+
+**Tôi tự viết:**
+
+- Trước khi nhận câu hỏi, tôi nghĩ: [Điền].
+- Câu hỏi đó khiến tôi nhận ra: [Điền].
+- Tôi đã thay đổi hoặc giữ nguyên quan điểm ra sao, và vì sao: [Điền].
+- Nếu chưa chỉnh sửa Problem Card, tôi sẽ nói rõ điều gì vẫn cần kiểm chứng: [Điền].
+
+### 6.4. Kết quả kiểm chứng có làm tôi bất ngờ không? Điều gì?
+
+**Sự kiện có thể nhắc đến:** Báo cáo nhóm ghi nhận 3 cuộc phỏng vấn, poll 6 người và một trường hợp nhập 100 áo polo nhưng còn tồn 40 chiếc thuộc các biến thể khó bán. Một số người cũng cho rằng Excel hoặc quy tắc Min/Max đã đủ.
+
+**Tôi tự viết:**
+
+- Trước khi xem kết quả, tôi dự đoán: [Điền].
+- Kết quả khiến tôi bất ngờ hoặc chú ý nhất là: [Điền].
+- Lý do kết quả đó thay đổi hoặc củng cố suy nghĩ của tôi: [Điền].
+- Tôi cho rằng nhóm còn thiếu bằng chứng nào: [Điền].
+
+### 6.5. Điều khó nhất khi viết Problem Statement là gì?
+
+**Sự kiện có thể nhắc đến:** Nhóm phải phân biệt vấn đề của người dùng với giải pháp, đồng thời xác định bottleneck, baseline, target, boundary và điểm can thiệp của AI.
+
+**Tôi tự viết:**
+
+- Phần khó nhất đối với tôi là: [Điền].
+- Tôi từng hiểu chưa đúng điều gì: [Điền].
+- Sau khi làm bài và nhận hỗ trợ, tôi hiểu khác trước như thế nào: [Điền].
+- Ví dụ cụ thể trong bài quản lý tồn kho: [Điền].
+
+### 6.6. Nếu làm lại, tôi sẽ đổi gì? Tôi sẽ phản biện nhóm mạnh hơn ở điểm nào?
+
+**Những điểm có thể cân nhắc:** Đo thời gian thực tế ở nhiều cửa hàng hơn; xác minh dữ liệu hàng tồn; so sánh Rule với AI; kiểm tra cách tính tỷ lệ tồn đọng; nhận diện dữ liệu bất thường do Flash Sale.
+
+**Tôi tự viết:**
+
+- Nếu làm lại, điều đầu tiên tôi thay đổi là: [Điền].
+- Tôi muốn hỏi nhóm một câu phản biện cụ thể: [Điền].
+- Tôi cho rằng câu hỏi đó quan trọng vì: [Điền].
+- Bằng chứng nào tôi muốn thu thập thêm: [Điền].
+
+### 6.7. Hiểu bài
+
+**Yêu cầu:** Tự giải thích trong 5–8 câu, không nhìn tài liệu.
+
+Hãy viết thành một đoạn theo chuỗi:
+
+**Problem → Quy trình → Metric → Boundary → Mức can thiệp AI → Quyết định**
+
+Các ý cần tự giải thích:
+
+1. Chủ cửa hàng thực sự đang gặp khó khăn gì?
+2. Quy trình kiểm tra và nhập hàng diễn ra như thế nào?
+3. Bước nào gây tốn nhiều thời gian nhất?
+4. Nhóm đo sự cải thiện bằng những chỉ số nào?
+5. AI không được phép làm gì?
+6. Vì sao cần kết hợp Rule, AI và sự kiểm tra của con người?
+7. Nhóm nên tiếp tục triển khai, kiểm chứng thêm hay không triển khai? Vì sao?
