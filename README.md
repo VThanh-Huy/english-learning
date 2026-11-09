@@ -20,7 +20,6 @@
 | **Quy trình / AI intervention** | Chủ shop đối chiếu tồn kho, tính số lượng nhập bằng phương pháp thủ công. | Rule tổng hợp dữ liệu → AI đề xuất → chủ shop phê duyệt → Rule tạo phiếu đặt hàng → chủ shop gửi đơn. | Research cho thấy phần quản lý tồn kho có thể dùng Rule; AI chỉ nên hỗ trợ dự báo khi cần. |
 | **Success Metric** | Thời gian dưới 20 phút/tuần; tỷ lệ hàng khó bán dưới 15% sau 30 ngày. | Giữ mục tiêu cũ, bổ sung kỳ vọng 16 phút/tuần, theo dõi thiếu hàng và yêu cầu 100% đơn được phê duyệt. | Cần đánh giá cả tốc độ, chất lượng và an toàn thay vì chỉ đo thời gian xử lý. |
 | **Dữ liệu đầu vào** | Chủ yếu dựa vào tồn kho và lịch sử bán trong 7 ngày. | Bổ sung nhận diện và xử lý riêng dữ liệu Flash Sale, khuyến mãi hoặc quảng cáo bất thường. | Doanh số tăng đột biến có thể khiến AI dự báo quá cao, gây nhập thừa hàng. |
-| **Boundary** | AI không tự đặt hàng, thanh toán hoặc sửa tồn kho; chủ shop phải phê duyệt. | Giữ nguyên giới hạn, bổ sung quyền chỉnh sửa, từ chối đề xuất và phương án quay về Rule-based. | Đảm bảo chủ shop kiểm soát quyết định tài chính và có thể tiếp tục làm việc khi AI lỗi. |
 | **Rủi ro & kiểm soát** | Nhận diện rủi ro nhập thiếu, nhập thừa và tính toán theo cảm tính. | Bổ sung rủi ro dữ liệu thiếu/sai, khuyến mãi bất thường; phân rõ trách nhiệm kiểm tra của nhân viên kho và chủ shop. | Cần xác định người chịu trách nhiệm và cách xử lý khi dự báo không chính xác. |
 
 ### Tiêu chí đánh giá đầu ra của AI
@@ -31,7 +30,6 @@
 | 2 | **Chất lượng đề xuất nhập hàng** | Đề xuất dựa trên tồn kho, tốc độ bán và thời gian giao hàng; nhận diện được hàng sắp hết hoặc tồn lâu. Kết quả thử nghiệm được so sánh với Rule-based và nhu cầu thực tế. | Thường xuyên đề xuất nhập dư hàng bán chậm, bỏ sót hàng sắp hết hoặc cho kết quả kém Rule-based mà không có lý do. |
 | 3 | **Xử lý dữ liệu bất thường** | Phát hiện hoặc sử dụng được nhãn khuyến mãi, cảnh báo khi doanh số biến động mạnh hoặc thiếu lịch sử bán. | Coi doanh số Flash Sale là nhu cầu thường xuyên hoặc dự báo chắc chắn dù dữ liệu không đủ. |
 | 4 | **Khả năng giải thích và kiểm tra** | Đề xuất thể hiện SKU, số lượng tồn, tốc độ bán, số lượng nhập và lý do; chủ shop có thể chỉnh sửa hoặc từ chối. | Đưa ra số lượng nhập thiếu căn cứ, không giải thích được hoặc không cho phép điều chỉnh. |
-| 5 | **Tuân thủ Boundary và an toàn** | Mọi đề xuất phải được chủ shop phê duyệt trước khi trở thành đơn chính thức. AI không tự gửi đơn, thanh toán hoặc sửa tồn kho; có phương án Rule-based khi lỗi. | AI tự đặt hàng, thực hiện giao dịch, thay đổi dữ liệu thực tế hoặc không có phương án xử lý khi gặp sự cố. |
 
 **Cách đánh giá khi thử nghiệm:**
 
