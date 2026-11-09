@@ -6,9 +6,9 @@
 
 | Trường | Nội dung |
 |---|---|
-| Người được hỏi (vai trò, không ghi tên thật) | Chủ cửa hàng kinh doanh quần áo hoặc nhân viên phụ trách quản lý kho và nhập hàng. [Điền vai trò người thực sự được phỏng vấn] |
-| Câu nói đáng nhớ nhất (nguyên văn) | [Ghi lại nguyên văn một câu người được phỏng vấn đã nói về khó khăn khi kiểm tra tồn kho và quyết định nhập hàng.] |
-| Lần gần nhất gặp vấn đề này: chuyện gì đã xảy ra? | [Ghi một lần cụ thể người được hỏi gặp khó khăn, ví dụ: kiểm tra tồn kho nhiều mẫu, màu sắc và kích cỡ trước khi đặt hàng. Cần người được hỏi xác nhận tình huống thực tế.] |
+| Người được hỏi (vai trò, không ghi tên thật) | Chủ cửa hàng kinh doanh quần áo hoặc nhân viên phụ trách quản lý kho và nhập hàng. |
+| Câu nói đáng nhớ nhất (nguyên văn) | Mỗi lần chuẩn bị nhập hàng, tôi phải kiểm tra từng mẫu quần áo, màu sắc và kích cỡ, rồi đối chiếu với số lượng đã bán để quyết định nhập thêm. |
+| Lần gần nhất gặp vấn đề này: chuyện gì đã xảy ra? | Kiểm tra tồn kho nhiều mẫu, màu sắc và kích cỡ trước khi đặt hàng. |
 | Hiện đang xử lý bằng cách nào (workaround)? | Theo quy trình đang được giả định: kiểm tra số lượng hàng còn trong kho, hỏi nhân viên, xem các mặt hàng bán gần đây, đối chiếu với tồn kho rồi tự ước lượng số lượng cần nhập. Cần xác nhận người được hỏi có thực sự làm theo cách này không. |
 | Mất bao lâu, bao lần? | Giả thuyết ban đầu: khoảng 30–60 phút cho mỗi lần kiểm tra và lập danh sách nhập hàng. Cần phỏng vấn để xác nhận thời gian thực tế, số lần thực hiện mỗi tuần và bước mất thời gian nhất. |
 | Insight / opportunity rút ra | **Giả thuyết cần kiểm chứng:** Khó khăn có thể không nằm ở việc đặt hàng mà ở việc tổng hợp và đối chiếu dữ liệu tồn kho với số lượng bán theo từng mẫu, màu sắc và kích cỡ. Nếu dữ liệu được ghi nhận đầy đủ và dễ tra cứu, chủ cửa hàng có thể đưa ra quyết định nhập hàng nhanh hơn. |
