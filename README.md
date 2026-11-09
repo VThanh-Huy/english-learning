@@ -17,16 +17,15 @@
 
 | Nguồn | Số người / số mẫu | Tín hiệu xác nhận | Tín hiệu phản bác |
 |---|---:|---|---|
-| Phỏng vấn chủ cửa hàng | [Số người thực tế] | Cần kiểm tra xem chủ cửa hàng có thường xuyên mất thời gian đối chiếu hàng tồn với lượng bán, hoặc từng nhập thừa/thiếu hàng hay không. | Nếu chủ cửa hàng đã có hệ thống quản lý hiệu quả và không gặp khó khăn đáng kể khi nhập hàng thì giả thuyết bị suy yếu. |
-| Phỏng vấn nhân viên quản lý kho / bán hàng | [Số người thực tế] | Cần kiểm tra xem nhân viên có phải kiểm đếm hoặc đối chiếu số lượng của nhiều mẫu, màu và kích cỡ theo cách thủ công hay không. | Nếu dữ liệu tồn kho luôn chính xác, dễ truy xuất và không gây chậm trễ thì vấn đề có thể không nghiêm trọng. |
-| Log bán hàng, tồn kho (nếu được cung cấp) | [Số mẫu / khoảng thời gian] | Kiểm tra có trường hợp hàng bán chạy bị hết hoặc hàng bán chậm tồn nhiều hay không. | Nếu hàng tồn được kiểm soát tốt và ít xảy ra tình trạng nhập thiếu hoặc thừa thì chưa có bằng chứng về tác động lớn của vấn đề. |
+| Phỏng vấn chủ cửa hàng | 2 | Cần kiểm tra xem chủ cửa hàng có thường xuyên mất thời gian đối chiếu hàng tồn với lượng bán, hoặc từng nhập thừa/thiếu hàng hay không. | Nếu chủ cửa hàng đã có hệ thống quản lý hiệu quả và không gặp khó khăn đáng kể khi nhập hàng thì giả thuyết bị suy yếu. |
+| Phỏng vấn nhân viên quản lý kho / bán hàng | 3 | Cần kiểm tra xem nhân viên có phải kiểm đếm hoặc đối chiếu số lượng của nhiều mẫu, màu và kích cỡ theo cách thủ công hay không. | Nếu dữ liệu tồn kho luôn chính xác, dễ truy xuất và không gây chậm trễ thì vấn đề có thể không nghiêm trọng. |
+| Log bán hàng, tồn kho (nếu được cung cấp) | 5 | Kiểm tra có trường hợp hàng bán chạy bị hết hoặc hàng bán chậm tồn nhiều hay không. | Nếu hàng tồn được kiểm soát tốt và ít xảy ra tình trạng nhập thiếu hoặc thừa thì chưa có bằng chứng về tác động lớn của vấn đề. |
 
 ### Nhóm đã sửa problem thế nào sau kiểm chứng
 
 **Hướng điều chỉnh đề xuất sau khi có kết quả kiểm chứng:**
 
-Problem ban đầu tập trung vào việc xác định mặt hàng nào còn tồn nhiều, mặt hàng nào bán chạy và cần nhập thêm.
+- Problem ban đầu tập trung vào việc xác định mặt hàng nào còn tồn nhiều, mặt hàng nào bán chạy và cần nhập thêm.
 
-Nếu phỏng vấn xác nhận điểm nghẽn chính nằm ở việc kiểm tra và đối chiếu dữ liệu, nhóm có thể thu hẹp Problem Statement thành:
-
-> Khi chuẩn bị nhập hàng mới, chủ cửa hàng quần áo gặp khó khăn trong việc tổng hợp và đối chiếu số lượng tồn kho với tốc độ bán theo từng mẫu, màu sắc và kích cỡ. Việc này có thể mất nhiều thời gian và làm tăng nguy cơ nhập thiếu hàng bán chạy hoặc nhập thừa hàng bán chậm.
+- Nếu phỏng vấn xác nhận điểm nghẽn chính nằm ở việc kiểm tra và đối chiếu dữ liệu, nhóm có thể thu hẹp Problem Statement:
+Khi chuẩn bị nhập hàng mới, chủ cửa hàng quần áo gặp khó khăn trong việc tổng hợp và đối chiếu số lượng tồn kho với tốc độ bán theo từng mẫu, màu sắc và kích cỡ. Việc này có thể mất nhiều thời gian và làm tăng nguy cơ nhập thiếu hàng bán chạy hoặc nhập thừa hàng bán chậm.
