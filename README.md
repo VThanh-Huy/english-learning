@@ -8,10 +8,7 @@
 
 **Nhận xét sau khi nghiên cứu:**
 
-Qua ba giải pháp trên, có thể thấy vấn đề quản lý tồn kho không nhất thiết phải sử dụng AI ngay từ đầu. Những chức năng như cập nhật số lượng hàng, thống kê sản phẩm bán chạy và cảnh báo hàng sắp hết có thể giải quyết bằng hệ thống quản lý kho và các quy tắc đơn giản.
-
 Đối với cửa hàng quần áo, khó khăn đáng quan tâm là số lượng biến thể sản phẩm theo mẫu, màu sắc và kích cỡ. Vì vậy, nhóm nên ưu tiên xây dựng dữ liệu tồn kho chính xác, dễ tra cứu và có khả năng đối chiếu với lịch sử bán hàng.
 
 Sau khi có đủ dữ liệu, nhóm có thể xem xét sử dụng Machine Learning để dự báo nhu cầu và đề xuất số lượng nhập hàng. Tuy nhiên, cần so sánh hiệu quả với phương pháp dựa trên quy tắc trước khi quyết định triển khai AI.
 
-**Kết luận sơ bộ:** Hướng phù hợp để tiếp tục kiểm chứng là **Rule + Workflow trước, AI/ML sau nếu dữ liệu và nhu cầu thực tế cho thấy cần thiết**.
