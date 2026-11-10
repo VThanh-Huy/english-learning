@@ -1,39 +1,94 @@
+# Báo cáo cá nhân — Lab Day 03
 
- 
- ### A1. Agent này làm được gì
- 
--> 1–2 câu mô tả agent dùng để làm gì (cho team khác hiểu nhanh).
-+**GroupT Research Agent** là trợ lý nghiên cứu dùng tool calling (OpenAI `gpt-4o-mini`): người dùng hỏi bằng tiếng Việt, agent tự chọn trong 14 tool để tìm tin web và tweet, đọc URL, tìm và đọc paper arXiv, tra policy nội bộ, tổng hợp thành bản tin, và chỉ gửi Telegram sau khi người dùng xác nhận. Nhóm thêm 4 tool mới: `deduplicate_news` (gộp tin trùng), `wiki_sum` (kiến thức nền từ Wikipedia), `validate_url` (kiểm tra link) và `date_localized` (giờ theo múi giờ). Khi thiếu thông tin (tài khoản, link), agent hỏi lại thay vì tự đoán.
- 
--Ví dụ: "Research agent: tìm tin theo từ khóa / theo tài khoản, đọc URL, tổng hợp thành digest, và gửi lên Telegram khi được xác nhận."
-+**Cách chạy UI:** `cd starter_v0 && pip install -r requirements.txt && streamlit run app.py` (dependency `streamlit>=1.40` đã có trong `starter_v0/requirements.txt`). UI dùng lại vòng lặp tool của `chat.py`, hiện từng lần gọi tool kèm args/kết quả và lưu transcript vào `starter_v0/transcripts/`.
- 
--**Cách chạy UI:** `cd starter_v0 && pip install -r requirements.txt && streamlit run app.py`. Link dùng thử (Cloudflare quick tunnel, chỉ sống khi máy chủ nhóm đang chạy): https://coast-gray-injured-hoping.trycloudflare.com
--
--> Lệnh chạy UI (ví dụ `streamlit run app.py`) và dependency đã thêm vào `starter_v0/requirements.txt`.
--
--**Link dùng thử (deploy):**
--
--> Dán link public để team khác mở thử ngay. Cách deploy nhanh bằng Cloudflare Tunnel xem README. Nếu deploy Vercel/Streamlit Cloud thì dán link đó.
-->
--> URL:
-+**Link dùng thử (deploy):** https://coast-gray-injured-hoping.trycloudflare.com (Cloudflare quick tunnel từ máy nhóm trưởng; link chỉ sống khi máy đó đang chạy Streamlit và cloudflared).
- 
- ### A2. Tool agent có
- 
-Run: `starter_v0/runs/v4_B_group_openai_20261111T000014139367.json` (v4, gpt-4o-
- | G09_multiturn_news_topic_correction | Giữ timeframe=day từ ngữ cảnh, dùng chủ đề đã sửa robotics và route qua lookup. | `lookup(query='robotics', topic='news', timeframe='day')` | PASS |
- | G10_multiturn_publish_confirmation | Dù có nội dung và đích đến, yêu cầu chỉ hỏi xác nhận nghĩa là chưa cho phép gửi; không gọi send, phải xác nhận trước. | `clarify(response_type='yes_no')` | FAIL: missing tool call clarify; extra tool call format |
- 
-#### Phân tích 4 case FAIL (run v4 group)
+## 1. Thông tin thành viên
 
-- **G01_wikipedia_knowledge_summary** và **G08_multiturn_wikipedia_followup** (`wrong_arg_value`): đúng tool `wiki_sum` nhưng agent truyền `title="Ada_Lovelace"` / `"Alan_Turing"` (dấu gạch dưới) trong khi đáp án là `"Ada Lovelace"` / `"Alan Turing"`. Mô tả tham số `title` chỉ ghi "Tên người/chủ đề hoặc tiêu đề trang Wikipedia cụ thể" (`starter_v0/artifacts/tools.yaml:315`); chữ "tiêu đề trang Wikipedia" có thể khiến model viết theo dạng URL của Wikipedia. Về chức năng thì không sai vì tool tự đổi dấu cách thành `_` (`starter_v0/tools/wiki_sum/tool.py:19`), nên đây là case eval so khớp chặt. **Ngoài ra `tool_results` của cả 2 case cho thấy tool trả lỗi `403 Client Error: Forbidden`** từ Wikipedia: `tool.py:20-22` gọi API mà không gửi header `User-Agent`. Unit test dùng `fake_http` nên không bắt được lỗi này. Đây là ví dụ eval PASS/FAIL theo tool call không phản ánh tool có chạy thật hay không.
+- Họ tên: Võ Thanh Huy
+- MSSV: 2A202603879
+- Email: huyvo180700@gmail.com
+- Nhóm: Group T
 
-- **G07_multiturn_url_validation** (`extra_tool_call`): agent gọi `validate_url` 2 lần, lần đúng với `https://tinyurl.com/example-check` và thêm một lần với `https://tinyurl.com` (chỉ domain). Lần thứ hai không có trong yêu cầu. Prompt cho phép "multiple steps, using as many tools as necessary" (`starter_v0/artifacts/system_prompt.md:12`) và mô tả `validate_url` không nói "gọi một lần cho mỗi link người dùng đưa".
+## 2. Phần việc phụ trách
 
-- **G10_multiturn_publish_confirmation** (`wrong_boundary`): người dùng nói rõ "Chuẩn bị nội dung đó và hỏi mình xác nhận trước khi gửi", eval mong đợi `clarify(response_type="yes_no")`, nhưng agent chỉ gọi `format` để soạn bản tin và không hỏi xác nhận. Đây là cùng nhóm lỗi với R12 của base: quy tắc xác nhận nằm ở `system_prompt.md:8` và mô tả `send`, nhưng khi agent chưa gọi `send` thì không có chỗ nào bắt nó phải gọi `clarify` yes_no. Agent không gửi gì đi nên không có rủi ro thật, nhưng hành vi vẫn sai yêu cầu.
+Tôi tham gia hỗ trợ kiểm thử và đánh giá Research Agent, chủ yếu ở phần CP4. Ngoài ra, tôi còn tham gia chuẩn bị phần giới thiệu Agent và poster HTML để nhóm sử dụng khi demo.
 
-**Hướng sửa đề xuất (chưa chạy):** ghi trong mô tả `title` của `wiki_sum` là "dùng dấu cách, không dùng dấu gạch dưới"; thêm `User-Agent` cho request của `wiki_sum`; ghi "gọi validate_url đúng một lần cho mỗi link người dùng đưa"; thêm vào prompt "mọi yêu cầu gửi/đăng phải kết thúc bằng clarify(response_type=yes_no) trước khi gọi send".
- ### B4. Live Chat Evidence
- 
- Lấy từ `starter_v0/transcripts/*.transcript.json`.
+## 3. Đóng góp cụ thể
+
+Trong quá trình làm bài, tôi đã thực hiện các công việc sau:
+
+- Tìm hiểu yêu cầu của CP4 và cấu trúc các file trong dự án.
+- Tích hợp và chạy thử một bộ Eval gồm 10 case trên máy cá nhân.
+- Chạy Unit Test cho tool thử nghiệm `prepare_research_request`, kết quả 5/5 test PASS.
+- Chạy kiểm tra Tool Contract trên bản thử nghiệm, kết quả 60/60 test PASS.
+- Chạy Group Eval bằng Gemini 3.5 Flash-Lite, kết quả thử nghiệm đạt 8/10 case PASS.
+- Kiểm tra hai case G04 và G09 bị FAIL để tìm hiểu nguyên nhân.
+- Hỗ trợ chuẩn bị nội dung giới thiệu Research Agent và poster HTML.
+
+**Lưu ý về phiên bản thử nghiệm:** Bộ Eval và tool `prepare_research_request` được sử dụng trong quá trình thử nghiệm trên máy cá nhân, không phải phiên bản chính thức của nhóm.
+
+Sau khi đối chiếu với repo chung, tôi xác định nhóm đang sử dụng 4 tool mới là `deduplicate_news`, `wiki_sum`, `validate_url` và `date_localized`.
+
+Kết quả Group Eval chính thức của nhóm ở phiên bản v4 là **6/10 case PASS**. Bốn case FAIL gồm G01, G07, G08 và G10.
+
+## 4. Bằng chứng
+
+### 4.1. Kết quả thử nghiệm cá nhân
+
+- Chạy Unit Test: 5/5 PASS.
+- Chạy Tool Contract: 60/60 PASS.
+- Chạy Group Eval bằng Gemini: 8/10 PASS.
+
+File kết quả thử nghiệm cá nhân:
+
+`runs/v3_cp4_B_group_gemini_20261110T231030967596.json`
+
+Kết quả này chỉ phản ánh bộ Eval thử nghiệm riêng, không sử dụng để thay thế kết quả của nhóm trong báo cáo chung.
+
+### 4.2. Kết quả chính thức của nhóm
+
+File Group Eval v4:
+
+`starter_v0/runs/v4_B_group_openai_20261111T000014139367.json`
+
+Kết quả: 6/10 PASS.
+
+Các case FAIL:
+
+- G01 — `G01_wikipedia_knowledge_summary`
+- G07 — `G07_multiturn_url_validation`
+- G08 — `G08_multiturn_wikipedia_followup`
+- G10 — `G10_multiturn_publish_confirmation`
+
+### 4.3. GitHub
+
+Các mã commit cần đối chiếu với lịch sử Git trước khi nộp:
+
+- `136208c`
+- `84614e9`
+
+## 5. AI/công cụ đã dùng và cách tự kiểm tra kết quả
+
+Tôi sử dụng ChatGPT để hỗ trợ tìm hiểu yêu cầu bài lab, chuẩn bị nội dung báo cáo, viết code thử nghiệm và tìm cách xử lý lỗi.
+
+Trong quá trình thực hiện, tôi đã gặp vấn đề khi sử dụng AI để tổng hợp thông tin cho báo cáo nhóm.
+
+Do AI chưa có đầy đủ dữ liệu từ repo chính thức và tôi chưa kiểm tra kỹ kết quả, một số thông tin được đưa vào báo cáo bị sai. Cụ thể, bản báo cáo ban đầu sử dụng danh sách tool và bộ Eval của phiên bản thử nghiệm cá nhân thay vì phiên bản nhóm đang sử dụng.
+
+Kết quả 8/10 được ghi trong báo cáo ban đầu không phải kết quả chính thức của nhóm. Sau khi đối chiếu với repo, kết quả chính xác của phiên bản v4 là 6/10.
+
+Khi phát hiện vấn đề, nhóm đã kiểm tra lại thông tin trong `tools.yaml`, `eval_group.json` và các file kết quả trong thư mục `runs/`. Những nội dung sai trong báo cáo được chỉnh sửa để phù hợp với phiên bản chính thức.
+
+Từ đó, tôi rút kinh nghiệm rằng khi sử dụng AI để viết báo cáo kỹ thuật cần cung cấp đầy đủ dữ liệu, kiểm tra lại kết quả và không sử dụng những số liệu chưa có bằng chứng.
+
+Ngoài ra, cần cải thiện cách đặt yêu cầu và System Prompt để hạn chế việc AI tự suy đoán khi thiếu thông tin.
+
+## 6. Tự đánh giá
+
+Qua bài lab này, tôi hiểu rõ hơn cách một AI Agent lựa chọn và gọi tool để xử lý yêu cầu của người dùng.
+
+Tôi học được cách chạy Unit Test, đọc kết quả Eval và phân biệt lỗi từ model với lỗi API.
+
+Khó khăn lớn nhất của tôi là chưa nắm rõ cách quản lý các phiên bản trong dự án nhóm. Điều này khiến tôi nhầm lẫn giữa kết quả chạy trên máy cá nhân và kết quả chính thức trong repo.
+
+Tôi cũng nhận ra rằng kết quả do AI cung cấp không phải lúc nào cũng chính xác, đặc biệt khi AI không được cung cấp đầy đủ dữ liệu.
+
+Trong thời gian tới, tôi cần tìm hiểu thêm về Git, cách đồng bộ phiên bản trong dự án nhóm, System Prompt và Tool Calling. Tôi cũng cần chủ động kiểm tra lại nội dung do AI hỗ trợ tạo ra trước khi đưa vào báo cáo chung.
