@@ -5,7 +5,7 @@
 - Tham gia CP3 (Mục 2): Chuẩn bị và trình bày 3 Problem Cards, đóng góp ý kiến phản biện các candidate của thành viên khác.
 - Hỗ trợ CP4 (Mục 3): Tìm hiểu nhu cầu người dùng, xem xét kết quả kiểm chứng và nghiên cứu các giải pháp quản lý tồn kho hiện có.
 - Tham gia rà soát CP5 (Mục 4): Đối chiếu quy trình hiện tại và tương lai, xác định Bottleneck, Success Metric và các bước có thể ứng dụng Rule hoặc AI.
-- Hỗ trợ CP6 (Mục 7): Xây dựng nội dung Problem Statement v1, đối chiếu với v0, bổ sung tiêu chí đánh giá đầu ra AI và các ranh giới an toàn.
+- Tham gia CP6 (Mục 7): Xây dựng nội dung Problem Statement v1, đối chiếu với v0, bổ sung tiêu chí đánh giá đầu ra AI và các ranh giới an toàn.
 - Tham gia thảo luận về mức can thiệp AI và phương án triển khai thử nghiệm cho nhóm.
 
 **Đóng góp cụ thể (mình đã làm gì, ra sản phẩm gì):**
