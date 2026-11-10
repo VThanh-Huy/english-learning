@@ -2,10 +2,9 @@
 
 ## 1. Thông tin thành viên
 
-- Họ tên: [Họ tên của bạn]
-- MSSV: [MSSV]
-- Email: [Email]
-- Nhóm: Group T — K5-L3B
+- Họ tên: Võ Thanh Huy
+- MSSV: 2A202603879
+- Email: huyvo180700@gmail.com
 
 ## 2. Phần việc phụ trách
 
