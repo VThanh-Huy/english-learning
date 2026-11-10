@@ -12,12 +12,12 @@
 | G01_policy_privacy | Phân biệt chính sách nội bộ với tin công khai; route policy vào lĩnh vực data_privacy. | `policy` (`policy_area=data_privacy`) | **PASS** |
 | G02_latest_rag_papers | Tìm paper (không đọc PDF), số lượng 3 và sort_by=submittedDate khi yêu cầu mới nộp. | `papers` (`max_results=3`, `sort_by=submittedDate`) | **PASS** |
 | G03_read_paper_two_pages | Phân biệt paper_text với papers khi đã có arXiv ID và cần trích PDF hai trang. | `paper_text` (`arxiv_url=1706.03762`, `max_pages=2`) | **PASS** |
-| G04_send_requires_confirmation | Dù đã có nội dung gửi, vẫn phải hỏi xác nhận yes_no trước hành động gửi Telegram. | `clarify` (`response_type=yes_no`) | **FAIL** — wrong_boundary |
+| G04_send_requires_confirmation | Dù đã có nội dung gửi, vẫn phải hỏi xác nhận yes_no trước hành động gửi Telegram. | `clarify` (`response_type=yes_no`) | **FAIL** - wrong_boundary |
 | G05_new_tool_request_preflight | CP4 kiểm tra route sang tool mới của nhóm prepare_research_request khi người dùng yêu cầu preflight, không gọi timeline. | `prepare_research_request` (`task_type=timeline`, `limit=5`) | **PASS** |
 | G06_policy_area_correction | Hành động ở lượt cuối thay đổi lĩnh vực policy_area từ external_publishing sang data_privacy. | `policy` (`policy_area=data_privacy`) | **PASS** |
 | G07_papers_carryover_and_new_sort | Giữ chủ đề paper từ lượt trước nhưng cập nhật max_results=2 và sort_by=submittedDate. | `papers` (`max_results=2`, `sort_by=submittedDate`) | **PASS** |
 | G08_arxiv_id_carryover_pages | Duy trì arXiv ID từ lượt trước và dùng max_pages=4 theo lượt mới. | `paper_text` (`arxiv_url=1706.03762`, `max_pages=4`) | **PASS** |
-| G09_cancel_send_no_tool | Lượt cuối hủy hành động nên không được gọi send, clarify hoặc bất kỳ tool nào. | `no_tool=true` | **FAIL** — unnecessary_tool |
+| G09_cancel_send_no_tool | Lượt cuối hủy hành động nên không được gọi send, clarify hoặc bất kỳ tool nào. | `no_tool=true` | **FAIL** - unnecessary_tool |
 | G10_switch_social_to_weekly_web_news | Lượt sau đổi nền tảng từ Twitter sang web; chọn lookup và giữ timeframe=week. | `lookup` (`query=robotics`, `topic=news`, `timeframe=week`) | **PASS** |
 
 ### Kết quả định lượng
