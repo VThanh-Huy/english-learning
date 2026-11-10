@@ -5,15 +5,14 @@
 - Họ tên: Võ Thanh Huy
 - MSSV: 2A202603879
 - Email: huyvo180700@gmail.com
-- Nhóm: Group T
 
 ## 2. Phần việc phụ trách
 
-Tôi tham gia hỗ trợ kiểm thử và đánh giá Research Agent, chủ yếu ở phần CP4. Ngoài ra, tôi còn tham gia chuẩn bị phần giới thiệu Agent và poster HTML để nhóm sử dụng khi demo.
+Tôi tham gia hỗ trợ kiểm thử và đánh giá Research Agent, chủ yếu ở phần CP4.
 
 ## 3. Đóng góp cụ thể
 
-Trong quá trình làm bài, tôi đã thực hiện các công việc sau:
+Trong quá trình làm bài, tôi đã thực hiện các công việc:
 
 - Tìm hiểu yêu cầu của CP4 và cấu trúc các file trong dự án.
 - Tích hợp và chạy thử một bộ Eval gồm 10 case trên máy cá nhân.
@@ -21,11 +20,8 @@ Trong quá trình làm bài, tôi đã thực hiện các công việc sau:
 - Chạy kiểm tra Tool Contract trên bản thử nghiệm, kết quả 60/60 test PASS.
 - Chạy Group Eval bằng Gemini 3.5 Flash-Lite, kết quả thử nghiệm đạt 8/10 case PASS.
 - Kiểm tra hai case G04 và G09 bị FAIL để tìm hiểu nguyên nhân.
-- Hỗ trợ chuẩn bị nội dung giới thiệu Research Agent và poster HTML.
 
-**Lưu ý về phiên bản thử nghiệm:** Bộ Eval và tool `prepare_research_request` được sử dụng trong quá trình thử nghiệm trên máy cá nhân, không phải phiên bản chính thức của nhóm.
-
-Sau khi đối chiếu với repo chung, tôi xác định nhóm đang sử dụng 4 tool mới là `deduplicate_news`, `wiki_sum`, `validate_url` và `date_localized`.
+Sau khi đối chiếu với repo chung, nhóm đang sử dụng 4 tool mới là `deduplicate_news`, `wiki_sum`, `validate_url` và `date_localized`.
 
 Kết quả Group Eval chính thức của nhóm ở phiên bản v4 là **6/10 case PASS**. Bốn case FAIL gồm G01, G07, G08 và G10.
 
@@ -58,10 +54,6 @@ Các case FAIL:
 - G08 — `G08_multiturn_wikipedia_followup`
 - G10 — `G10_multiturn_publish_confirmation`
 
-### 4.3. GitHub
-
-Các mã commit cần đối chiếu với lịch sử Git trước khi nộp:
-
 - `136208c`
 - `84614e9`
 
@@ -76,8 +68,6 @@ Do AI chưa có đầy đủ dữ liệu từ repo chính thức và tôi chưa 
 Kết quả 8/10 được ghi trong báo cáo ban đầu không phải kết quả chính thức của nhóm. Sau khi đối chiếu với repo, kết quả chính xác của phiên bản v4 là 6/10.
 
 Khi phát hiện vấn đề, nhóm đã kiểm tra lại thông tin trong `tools.yaml`, `eval_group.json` và các file kết quả trong thư mục `runs/`. Những nội dung sai trong báo cáo được chỉnh sửa để phù hợp với phiên bản chính thức.
-
-Từ đó, tôi rút kinh nghiệm rằng khi sử dụng AI để viết báo cáo kỹ thuật cần cung cấp đầy đủ dữ liệu, kiểm tra lại kết quả và không sử dụng những số liệu chưa có bằng chứng.
 
 Ngoài ra, cần cải thiện cách đặt yêu cầu và System Prompt để hạn chế việc AI tự suy đoán khi thiếu thông tin.
 
