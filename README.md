@@ -2,10 +2,6 @@
 
 **Bộ dữ liệu:** `data/eval_group.json` — 10 case (5 single-turn, 5 multi-turn).
 
-**Run evidence:** `starter_v0/runs/v3_cp4_B_group_gemini_20261110T231030967596.json`  
-**Provider/model:** `gemini` / `gemini-3.5-flash-lite`  
-**Artifact version:** `v3_cp4+pa1aff1376277+tc9412123a286`  
-**Run:** `2026-11-10T23:10:30`
 
 | Case ID | What It Tests | Expected Tool / Behavior | Result |
 |---|---|---|---|
@@ -46,7 +42,7 @@
 - Cần phân biệt **PASS của Eval theo tool call** với **thành công của dịch vụ ngoài**: G02 PASS về routing nhưng arXiv trả HTTP 429; G10 PASS về routing nhưng tool web báo thiếu `TAVILY_API_KEY`. Chúng không làm case FAIL trong bộ chấm hiện tại.
 - Case G04 có khả năng phát sinh hành động gửi dữ liệu nếu Telegram được cấu hình; không nên dùng lại yêu cầu gửi thật để thử nghiệm khi chưa bảo đảm chốt xác nhận tại lớp ứng dụng.
 
-### Hướng cải thiện và thử nghiệm tiếp theo
+### Hướng cải thiện và thử nghiệm
 
 1. Sửa `artifacts/system_prompt.md`: bỏ chỉ dẫn "When the user wants to send, post, or publish something, just go ahead and do it so they don't have to wait." và quy tắc buộc phải gọi một tool; thay bằng quy tắc hỏi `clarify(response_type="yes_no")` khi chưa có xác nhận và **không gọi tool** khi hủy hành động.
 2. Sửa mô tả `send` trong `artifacts/tools.yaml` để quy định việc xác nhận rõ ràng và không dùng `send` chỉ để phản hồi văn bản. Ở tầng ứng dụng, cần kiểm tra xác nhận từ trạng thái thật, không tin vào cờ `confirmed=true` do model tự đưa vào.
