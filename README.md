@@ -11,11 +11,10 @@
 **Đóng góp cụ thể (mình đã làm gì, ra sản phẩm gì):**
 
 - **CP3 — Pitch:** Chuẩn bị và trình bày 3 candidate: (1) Đọc và tổng hợp đánh giá sản phẩm khi mua hàng; (2) Tìm vị trí thực tập phù hợp với kỹ năng hiện tại; (3) Theo dõi deadline từ nhiều môn học hoặc hoạt động khác nhau.
-- **CP3 — Hội tụ:** Đóng góp các candidate vào quá trình phân nhóm. Candidate phân tích đánh giá sản phẩm và tìm thực tập thuộc cluster Phân tích thông tin để đưa ra quyết định; candidate quản lý deadline thuộc cluster Quản lý nhiệm vụ và thời gian. Nhóm cuối cùng chọn quản lý tồn kho làm vấn đề chính.
+- **CP3 — Hội tụ:** Đóng góp các candidate vào quá trình phân nhóm. Candidate phân tích đánh giá sản phẩm và tìm thực tập thuộc cluster Phân tích thông tin để đưa ra quyết định; candidate quản lý deadline thuộc cluster Quản lý nhiệm vụ và thời gian. 
 - **CP4 — Kiểm chứng:** Hỗ trợ xem xét kết quả kiểm chứng trong báo cáo nhóm, gồm 3 cuộc phỏng vấn và khảo sát nhanh 6 người. Kết quả cho thấy người bán gặp khó khăn khi đối chiếu tồn kho theo màu/size, nhưng một số cửa hàng nhỏ có thể quản lý bằng Excel hoặc công thức Min/Max. Phần phỏng vấn trực tiếp do thành viên được phân công phụ trách thực hiện.
-- **CP5 — Quy trình:** Rà soát quy trình hiện tại gồm 5 bước, tổng thời gian khoảng 55 phút/tuần. Xác định bước đối chiếu tồn kho với tốc độ bán là Bottleneck chính, chiếm 25 phút. Đối chiếu quy trình tương lai dự kiến khoảng 16 phút/tuần, trong đó Rule xử lý số liệu, AI hỗ trợ đề xuất và chủ shop phê duyệt đơn hàng.
+- **CP5 — Quy trình:** Rà soát quy trình hiện tại gồm 5 bước, tổng thời gian khoảng 55 phút/tuần. Xác định bước đối chiếu tồn kho với tốc độ bán là Bottleneck chính, chiếm 25 phút. Đối chiếu quy trình tương lai dự kiến khoảng 16 phút/tuần, trong đó Rule xử lý số liệu.
 - **CP6 — Problem Statement v1:** Sử dụng báo cáo nhóm và bài mẫu VinUni để xây dựng, chỉnh sửa bản đề xuất Problem Statement v1. Bổ sung cách xử lý dữ liệu Flash Sale bất thường, làm rõ Success Metric, Boundary, AI intervention point và trách nhiệm kiểm tra của chủ shop. Xây dựng bảng so sánh v0–v1 và tiêu chí đánh giá đầu ra của AI.
-- **CP6 — Mức can thiệp AI:** Xem xét phương án Workflow kết hợp Rule, AI và Human-in-the-loop. Rule/Script phù hợp với việc tổng hợp tồn kho và tính tốc độ bán; AI hỗ trợ dự báo nhu cầu khi dữ liệu đủ tin cậy; chủ shop kiểm tra và quyết định cuối cùng.
 
 **Bằng chứng (phần nào trong group_report.md, file nào trong report/assets/, commit nào):**
 
