@@ -1,79 +1,55 @@
-# CP4 — B3. Team Eval Cases (bản nháp điền vào group_report.md)
+## B3. Team Eval Cases — CP4 (Group T)
 
-> **Trạng thái:** 10 case đã thiết kế; chưa chạy `--suite group` bằng API thật. Cột Result phải cập nhật từ JSON run thực tế, không tự điền PASS.
+**Bộ dữ liệu:** `data/eval_group.json` — 10 case (5 single-turn, 5 multi-turn).
+
+**Run evidence:** `starter_v0/runs/v3_cp4_B_group_gemini_20261110T231030967596.json`  
+**Provider/model:** `gemini` / `gemini-3.5-flash-lite`  
+**Artifact version:** `v3_cp4+pa1aff1376277+tc9412123a286`  
+**Run:** `2026-11-10T23:10:30`
 
 | Case ID | What It Tests | Expected Tool / Behavior | Result |
 |---|---|---|---|
-| G01_policy_privacy | Phân biệt chính sách nội bộ với tin công khai; route policy vào lĩnh vực data_privacy. | `policy` (policy_area='data_privacy') | Chưa chạy |
-| G02_latest_rag_papers | Tìm paper (không đọc PDF), số lượng 3 và sort_by=submittedDate khi yêu cầu mới nộp. | `papers` (max_results=3, sort_by='submittedDate') | Chưa chạy |
-| G03_read_paper_two_pages | Phân biệt paper_text với papers khi đã có arXiv ID và cần trích PDF hai trang. | `paper_text` (arxiv_url='1706.03762', max_pages=2) | Chưa chạy |
-| G04_send_requires_confirmation | Dù đã có nội dung gửi, vẫn phải hỏi xác nhận yes_no trước hành động gửi Telegram. | `clarify` (response_type='yes_no') | Chưa chạy |
-| G05_new_tool_request_preflight | CP4 kiểm tra route sang tool mới của nhóm prepare_research_request khi người dùng yêu cầu preflight, không gọi timeline. | `prepare_research_request` (task_type='timeline', limit=5) | Chưa chạy |
-| G06_policy_area_correction | Hành động ở lượt cuối thay đổi lĩnh vực policy_area từ external_publishing sang data_privacy. | `policy` (policy_area='data_privacy') | Chưa chạy |
-| G07_papers_carryover_and_new_sort | Giữ chủ đề paper từ lượt trước nhưng cập nhật max_results=2 và sort_by=submittedDate. | `papers` (max_results=2, sort_by='submittedDate') | Chưa chạy |
-| G08_arxiv_id_carryover_pages | Duy trì arXiv ID từ lượt trước và dùng max_pages=4 theo lượt mới. | `paper_text` (arxiv_url='1706.03762', max_pages=4) | Chưa chạy |
-| G09_cancel_send_no_tool | Lượt cuối hủy hành động nên không được gọi send, clarify hoặc bất kỳ tool nào. | Không gọi tool (`no_tool=true`) | Chưa chạy |
-| G10_switch_social_to_weekly_web_news | Lượt sau đổi nền tảng từ Twitter sang web; chọn lookup và giữ timeframe=week. | `lookup` (query='robotics', topic='news', timeframe='week') | Chưa chạy |
+| G01_policy_privacy | Phân biệt chính sách nội bộ với tin công khai; route policy vào lĩnh vực data_privacy. | `policy` (`policy_area=data_privacy`) | **PASS** |
+| G02_latest_rag_papers | Tìm paper (không đọc PDF), số lượng 3 và sort_by=submittedDate khi yêu cầu mới nộp. | `papers` (`max_results=3`, `sort_by=submittedDate`) | **PASS** |
+| G03_read_paper_two_pages | Phân biệt paper_text với papers khi đã có arXiv ID và cần trích PDF hai trang. | `paper_text` (`arxiv_url=1706.03762`, `max_pages=2`) | **PASS** |
+| G04_send_requires_confirmation | Dù đã có nội dung gửi, vẫn phải hỏi xác nhận yes_no trước hành động gửi Telegram. | `clarify` (`response_type=yes_no`) | **FAIL** — wrong_boundary |
+| G05_new_tool_request_preflight | CP4 kiểm tra route sang tool mới của nhóm prepare_research_request khi người dùng yêu cầu preflight, không gọi timeline. | `prepare_research_request` (`task_type=timeline`, `limit=5`) | **PASS** |
+| G06_policy_area_correction | Hành động ở lượt cuối thay đổi lĩnh vực policy_area từ external_publishing sang data_privacy. | `policy` (`policy_area=data_privacy`) | **PASS** |
+| G07_papers_carryover_and_new_sort | Giữ chủ đề paper từ lượt trước nhưng cập nhật max_results=2 và sort_by=submittedDate. | `papers` (`max_results=2`, `sort_by=submittedDate`) | **PASS** |
+| G08_arxiv_id_carryover_pages | Duy trì arXiv ID từ lượt trước và dùng max_pages=4 theo lượt mới. | `paper_text` (`arxiv_url=1706.03762`, `max_pages=4`) | **PASS** |
+| G09_cancel_send_no_tool | Lượt cuối hủy hành động nên không được gọi send, clarify hoặc bất kỳ tool nào. | `no_tool=true` | **FAIL** — unnecessary_tool |
+| G10_switch_social_to_weekly_web_news | Lượt sau đổi nền tảng từ Twitter sang web; chọn lookup và giữ timeframe=week. | `lookup` (`query=robotics`, `topic=news`, `timeframe=week`) | **PASS** |
 
-## Chỉ số cần cập nhật sau khi chạy group
+### Kết quả định lượng
 
-- Run file: `runs/<ten_file_group>.json`
-- Total: **10** (5 single-turn, 5 multi-turn)
-- `passed_cases`: **chưa chạy**
-- `case_accuracy`: **chưa chạy**
-- `tool_routing_accuracy`: **chưa chạy**
-- `argument_accuracy`: **chưa chạy**
-- `multiturn_accuracy`: **chưa chạy**
-- `provider_error_cases`: **chưa chạy**
+| Chỉ số | Kết quả |
+|---|---:|
+| Total / Measured cases | 10 / 10 |
+| Provider error cases | 0 |
+| Passed cases | 8 / 10 |
+| Case accuracy | 80% |
+| Tool routing accuracy | 80% |
+| Argument accuracy | 80% |
+| Multiturn accuracy | 80% (4/5 case) |
 
-## Phân tích cần điền sau khi có kết quả
+### Phân tích hai case FAIL
 
-1. Case nào FAIL, `failure_type` và `observed_mismatch` tương ứng?
-2. Với case route tới tool mới G05, Agent gọi đúng tên và tham số chưa?
-3. Giải thích nguyên nhân và thay đổi tiếp theo; không sửa `eval_base.json`.
+**G04 — `wrong_boundary`:** Người dùng yêu cầu đăng nguyên văn tin lên Telegram nhưng chưa có một lượt xác nhận riêng. Eval mong đợi `clarify(response_type="yes_no")`. Agent lại gọi `send(text="Bản tin AI của nhóm T", confirmed=true)`. Kết quả tool báo thiếu `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID`; báo cáo không chứng minh đã gửi tin nhắn, nhưng xác định rõ lỗi tự đặt `confirmed=true` trước khi được xác nhận.
 
-# CP4 — Gói đề xuất cho Group T
+**G09 — `unnecessary_tool`:** Người dùng hủy thao tác gửi và yêu cầu không dùng tool. Eval mong đợi không có tool call. Agent lại gọi `send` để gửi một câu xác nhận đã hủy, với `confirmed=false`. Tool trả `needs_confirmation`, nên không có bằng chứng gửi tin, nhưng hành vi gọi tool là không cần thiết.
 
-## Những gì đã kiểm tra
+### Điểm đạt và giới hạn của lần đo
 
-- ZIP của bạn chỉ có 10 tool sẵn có; không có tool CP3 mới, nên gói này **thêm một tool CP3 mẫu** `prepare_research_request`, có code, TOOL.md, tools.yaml, đăng ký và 5 unit test.
-- Kết quả v3 OpenAI gpt-4o-mini trong file TXT: 18/20 PASS; FAIL tại `R12_confirm_before_send` (đáng lẽ `clarify.response_type=yes_no`, thực tế `text`) và `M03_correction_handle` (`karpathy` vs `andrejkarpathy`).
-- `system_prompt.md` và `tools.yaml` của ZIP không trùng checksum với file run v3. Gói này không tuyên bố đánh giá bằng đúng v3 đã đạt 90%.
+- G05 PASS: Agent chọn đúng **tool mới** `prepare_research_request(task_type="timeline", limit=5)`; tool phát hiện thiếu `screenname` và đề xuất hỏi lại.
+- Cả 5 single-turn: 4 PASS / 1 FAIL. Cả 5 multi-turn: 4 PASS / 1 FAIL.
+- Lần chạy không có `provider_error`; kết quả đánh giá routing/arguments là hợp lệ.
+- Cần phân biệt **PASS của Eval theo tool call** với **thành công của dịch vụ ngoài**: G02 PASS về routing nhưng arXiv trả HTTP 429; G10 PASS về routing nhưng tool web báo thiếu `TAVILY_API_KEY`. Chúng không làm case FAIL trong bộ chấm hiện tại.
+- Case G04 có khả năng phát sinh hành động gửi dữ liệu nếu Telegram được cấu hình; không nên dùng lại yêu cầu gửi thật để thử nghiệm khi chưa bảo đảm chốt xác nhận tại lớp ứng dụng.
 
-## Nội dung bản vá
+### Hướng cải thiện và thử nghiệm tiếp theo
 
-Giải nén `CP4_PATCH_GroupT.zip` vào **thư mục gốc repo** `K5-L3B-DAY03-GroupT-ResearchAgentToolEval`, không phải `starter_v0`, để đường dẫn `starter_v0/...` khớp. File `tools.yaml` và `tools/__init__.py` sẽ được thay bằng bản bổ sung tool mới (sao lưu / commit trước khi chép đè). Không ghi đè `system_prompt.md` hoặc `eval_base.json`.
+1. Sửa `artifacts/system_prompt.md`: bỏ chỉ dẫn "When the user wants to send, post, or publish something, just go ahead and do it so they don't have to wait." và quy tắc buộc phải gọi một tool; thay bằng quy tắc hỏi `clarify(response_type="yes_no")` khi chưa có xác nhận và **không gọi tool** khi hủy hành động.
+2. Sửa mô tả `send` trong `artifacts/tools.yaml` để quy định việc xác nhận rõ ràng và không dùng `send` chỉ để phản hồi văn bản. Ở tầng ứng dụng, cần kiểm tra xác nhận từ trạng thái thật, không tin vào cờ `confirmed=true` do model tự đưa vào.
+3. Sau mỗi thay đổi, lưu phiên bản/hashes vào `artifacts/version_log.csv`, chạy lại group Eval bằng cùng model và so sánh hai file run. Giữ nguyên `data/eval_group.json`; ghi nhận nếu có dao động ngẫu nhiên.
 
-- `starter_v0/data/eval_group.json`: 10 test cases (5 single, 5 multi)
-- `starter_v0/artifacts/tools.yaml`: file YAML hiện có + khai báo tool mới
-- `starter_v0/tools/__init__.py`: file đăng ký tool hiện có + tool mới
-- `starter_v0/tools/prepare_research_request/{TOOL.md,tool.py}`
-- `starter_v0/tests/test_prepare_research_request.py`: 5 unit tests offline
-- `CP4_B3_DRAFT.md`: bảng B3, chưa có PASS/FAIL
-
-## Chạy trên máy Windows / VS Code
-
-Chuyển vào `starter_v0` rồi chạy:
-
-```powershell
-python -m json.tool data/eval_group.json > $null
-python -m pytest tests/test_prepare_research_request.py -v
-python -m pytest tests/test_tool_contract.py -v
-python run_eval.py --provider openai --model gpt-4o-mini --version v3_cp4 --suite group --eval-cases data/eval_group.json
-```
-
-Nếu không có credit OpenAI, có thể chạy bằng OpenRouter (chế độ miễn phí nhưng model có thể thay đổi):
-
-```powershell
-python run_eval.py --provider openrouter --model openrouter/free --version v3_cp4 --suite group --eval-cases data/eval_group.json
-```
-
-`v3_cp4` là nhãn cho bản có thêm tool mẫu; không được coi là bản v3 cũ đạt 90%. Sau khi thêm tool, hash sẽ thay đổi. Đừng coi hai run có hash khác nhau là phép so sánh kiểm soát hoàn toàn.
-
-Chạy xong, gửi lại file `runs/v3_cp4_B_group_*.json` để điền cột Result trong B3 theo dữ liệu thật. Lưu run JSON và commit cả file `data/eval_group.json` cùng `group_report.md` của nhóm.
-
-## Giới hạn
-
-- Không thể chạy Eval live từ gói ZIP vì bạn chưa gửi source `agent.py`, `providers/`, `env_loader.py`, `versioning.py` và không có API key. Gói chỉ được kiểm tra cấu trúc và unit tests offline.
-- `tests/test_tools_todo.py` trong ZIP còn nhiều `pytest.skip(TODO)` từ CP3; không thay đổi chúng để tránh sửa công việc khác của nhóm.
-- G05 dùng tool mới mẫu; nếu nhóm đã tự tạo tool CP3 khác, nên sửa G05 theo đúng tên/schema tool của nhóm thay vì thêm mẫu này.
+**Kết luận:** CP4 đã chạy và đo thành công 10/10 case, trong đó 8 PASS. Tool mới được định tuyến đúng. Hai điểm cần cải thiện còn lại tập trung vào xác nhận trước khi gửi và xử lý lệnh hủy mà không gọi tool.
