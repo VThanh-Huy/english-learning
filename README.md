@@ -11,15 +11,12 @@
 **Đóng góp cụ thể (mình đã làm gì, ra sản phẩm gì):**
 
 - **CP3 — Pitch:** Chuẩn bị và trình bày 3 candidate: (1) Đọc và tổng hợp đánh giá sản phẩm khi mua hàng; (2) Tìm vị trí thực tập phù hợp với kỹ năng hiện tại; (3) Theo dõi deadline từ nhiều môn học hoặc hoạt động khác nhau.
-- **CP3 — Phản biện:** Đặt câu hỏi về những khó khăn chưa được giải quyết trong thanh toán online cho người lớn tuổi; lý do không xác nhận trực tiếp đơn thuốc với bác sĩ hoặc dược sĩ; và cách phân biệt kiến thức thực sự còn yếu với lỗi sai do bất cẩn.
 - **CP3 — Nhận phản biện:** Với candidate phân tích đánh giá sản phẩm, nhận câu hỏi về cách xác định đánh giá thật và bình luận spam/bot. Với candidate theo dõi deadline, nhận góp ý về sự trùng lặp với vấn đề tổng hợp nhiệm vụ của thành viên khác. Những phản biện này cho thấy cần xác định rõ phạm vi vấn đề và độ tin cậy của dữ liệu.
 - **CP3 — Hội tụ:** Đóng góp các candidate vào quá trình phân nhóm. Candidate phân tích đánh giá sản phẩm và tìm thực tập thuộc cluster Phân tích thông tin để đưa ra quyết định; candidate quản lý deadline thuộc cluster Quản lý nhiệm vụ và thời gian. Nhóm cuối cùng chọn quản lý tồn kho làm vấn đề chính.
 - **CP4 — Kiểm chứng:** Hỗ trợ xem xét kết quả kiểm chứng trong báo cáo nhóm, gồm 3 cuộc phỏng vấn và khảo sát nhanh 6 người. Kết quả cho thấy người bán gặp khó khăn khi đối chiếu tồn kho theo màu/size, nhưng một số cửa hàng nhỏ có thể quản lý bằng Excel hoặc công thức Min/Max. Phần phỏng vấn trực tiếp do thành viên được phân công phụ trách thực hiện.
-- **CP4 — Research:** Sử dụng ChatGPT hỗ trợ tìm hiểu và so sánh Square for Retail, Zoho Inventory và Inventory Planner. Qua đó phân biệt chức năng quản lý tồn kho, cảnh báo theo quy tắc và dự báo nhu cầu. Kết quả nghiên cứu cho thấy nhiều bước có thể giải quyết bằng Rule/Script, không nhất thiết sử dụng AI.
 - **CP5 — Quy trình:** Rà soát quy trình hiện tại gồm 5 bước, tổng thời gian khoảng 55 phút/tuần. Xác định bước đối chiếu tồn kho với tốc độ bán là Bottleneck chính, chiếm 25 phút. Đối chiếu quy trình tương lai dự kiến khoảng 16 phút/tuần, trong đó Rule xử lý số liệu, AI hỗ trợ đề xuất và chủ shop phê duyệt đơn hàng.
 - **CP6 — Problem Statement v1:** Sử dụng báo cáo nhóm và bài mẫu VinUni để xây dựng, chỉnh sửa bản đề xuất Problem Statement v1. Bổ sung cách xử lý dữ liệu Flash Sale bất thường, làm rõ Success Metric, Boundary, AI intervention point và trách nhiệm kiểm tra của chủ shop. Xây dựng bảng so sánh v0–v1 và tiêu chí đánh giá đầu ra của AI.
 - **CP6 — Mức can thiệp AI:** Xem xét phương án Workflow kết hợp Rule, AI và Human-in-the-loop. Rule/Script phù hợp với việc tổng hợp tồn kho và tính tốc độ bán; AI hỗ trợ dự báo nhu cầu khi dữ liệu đủ tin cậy; chủ shop kiểm tra và quyết định cuối cùng.
-- **CP6 — Quyết định:** Tham gia xem xét hướng Go (Pilot) quy mô nhỏ, ưu tiên kiểm chứng hiệu quả của AI so với Rule-based trước khi mở rộng. Nếu AI dự báo sai hoặc không mang lại giá trị bổ sung, cần quay về Rule-based hoặc xử lý thủ công.
 
 **Bằng chứng (phần nào trong group_report.md, file nào trong report/assets/, commit nào):**
 
