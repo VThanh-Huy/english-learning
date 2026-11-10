@@ -23,7 +23,7 @@
 
 **Bằng chứng (phần nào trong group_report.md, file nào trong report/assets/, commit nào):**
 
-- **Mục 2.1 — Pitch:** Các candidate #3, #9 và #10 của Võ Thanh Huy, cùng những câu hỏi phản biện dành cho thành viên khác.
+- **Mục 2.1 — Pitch:** Các candidate #3, #9, cùng những câu hỏi phản biện dành cho thành viên khác.
 - **Mục 2.2–2.4:** Bảng Cluster, Opportunity Solution Tree và kết quả chọn candidate quản lý tồn kho.
 - **Mục 3.2:** Kết quả phỏng vấn, khảo sát và những điều chỉnh sau kiểm chứng được nhóm tổng hợp.
 - **Mục 3.3:** Bảng Research giải pháp quản lý tồn kho gồm Square for Retail, Zoho Inventory và Inventory Planner.
@@ -31,8 +31,6 @@
 - **Mục 5 và Mục 7:** Problem Statement v0, v1, bảng thay đổi và tiêu chí đánh giá AI.
 - **Mục 6:** Phân tích bốn mức No AI, Rule, Workflow và Agent; làm rõ vai trò AI và con người trong quy trình.
 - **Báo cáo cá nhân:** `report/individual/2A202603879_VoThanhHuy.md`.
-- **Tài khoản GitHub:** `VThanh-Huy`.
-- **Commit minh chứng:** [Bổ sung mã commit hoặc link Pull Request thực tế sau khi cập nhật bài lên GitHub].
 
 **Điều mình học được từ phần nhóm:**
 
